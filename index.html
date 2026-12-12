@@ -4,114 +4,185 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MathTrik - Belajar Matematika Cepat</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <div class="wrap">
   <h1>🧮 MathTrik</h1>
-  <p class="sub">Belajar Perkalian, Akar & Faktorial dari dasar sampai trik cepat</p>
+  <p class="sub">Belajar Tambah, Kurang, Kali, Bagi, sampai Akar dengan cara yang gampang dan seru</p>
 
   <div class="nav">
     <button class="active" data-nav="belajar">📘 Belajar</button>
     <button data-nav="latihan">🎯 Latihan Soal</button>
     <button data-nav="statistik">📊 Statistik</button>
-    <button id="soundToggle" class="sound-btn" title="Nyalakan/matikan suara">🔊</button>
+    <button id="soundToggle" class="sound-btn" title="Nyalakan/matikan suara" aria-label="Nyalakan atau matikan suara">🔊</button>
   </div>
 
   <!-- ===================== BELAJAR ===================== -->
   <section id="belajar" class="active">
+    <div class="modes" aria-label="Pilih cara belajar">
+      <button class="active" data-mode="normal">📖 Belajar Biasa</button>
+      <button data-mode="flash">🃏 Flashcard</button>
+      <button data-mode="mind">🧠 Mind Map</button>
+    </div>
     <div class="tabs">
-      <button class="active" data-tab="basic">Perkalian</button>
-      <button data-tab="pembagian">Pembagian</button>
-      <button data-tab="pangkat">Pangkat-pangkatan</button>
+      <button class="active" data-tab="tambah">Tambah</button>
+      <button data-tab="kurang">Kurang</button>
+      <button data-tab="basic">Kali</button>
+      <button data-tab="pembagian">Bagi</button>
+      <button data-tab="pangkat">Pangkat</button>
       <button data-tab="akar">Akar</button>
       <button data-tab="faktorial">Faktorial</button>
     </div>
 
-    <div id="tab-basic" class="tab-content">
+    <div id="mode-normal">
+    <!-- TAMBAH -->
+    <div id="tab-tambah" class="tab-content">
       <div class="card">
-        <h2>Perkalian — Penjumlahan Berulang</h2>
-        <p>Perkalian pada dasarnya adalah <b>penjumlahan berulang</b>. A × B artinya A dijumlahkan sebanyak B kali.</p>
-        <div class="formula">5 × 5 = 5 + 5 + 5 + 5 + 5 = 25</div>
-        <div class="example"><b>Contoh lain:</b> 4 × 3 = 4 + 4 + 4 = 12</div>
-        <div class="example"><b>Contoh lain:</b> 7 × 2 = 7 + 7 = 14</div>
-        <p>Konsep ini penting supaya kamu paham <i>kenapa</i> tabel perkalian bisa terbentuk, bukan cuma hafalan.</p>
+        <h2>➕ Tambah = Menggabung</h2>
+        <p>Tambah itu artinya <b>menggabungkan</b>. Ada barang di sini, ada barang di sana. Kita campur jadi satu, lalu kita hitung semuanya.</p>
+        <div class="big-emoji">🍎🍎🍎 + 🍎🍎 = 🍎🍎🍎🍎🍎</div>
+        <div class="formula">3 + 2 = 5</div>
+        <div class="example"><b>Cerita:</b> Kamu punya 3 kelereng. Teman kasih 2 kelereng lagi. Sekarang kamu punya 5 kelereng!</div>
+        <div class="tip">🪄 <b>Kata ajaib:</b> kalau ada kata "ditambah", "dikasih lagi", "semuanya", atau "jadi", biasanya kita pakai <b>TAMBAH</b>.</div>
+        <div class="tip">🧠 <b>Ingat:</b> 3 + 2 sama dengan 2 + 3. Tukar tempat boleh, hasilnya tetap sama!</div>
       </div>
+      <div class="card demo" data-demo="tambah"></div>
+      <div id="tricks-penjumlahan"></div>
+    </div>
+
+    <!-- KURANG -->
+    <div id="tab-kurang" class="tab-content" style="display:none">
+      <div class="card">
+        <h2>➖ Kurang = Mengambil</h2>
+        <p>Kurang itu artinya <b>mengambil</b> sebagian. Dari banyak, kita ambil atau buang sedikit. Lalu kita hitung yang <b>tersisa</b>.</p>
+        <div class="big-emoji">🍎🍎🍎🍎🍎 − 🍎🍎 = 🍎🍎🍎</div>
+        <div class="formula">5 − 2 = 3</div>
+        <div class="example"><b>Cerita:</b> Kamu punya 5 kue. Kamu makan 2 kue. Sisa kuenya ada 3.</div>
+        <div class="tip">🪄 <b>Kata ajaib:</b> "diambil", "dimakan", "hilang", "diberikan", "sisa". Kalau ketemu kata ini, biasanya kita <b>KURANG</b>.</div>
+        <div class="tip">🔁 <b>Kurang adalah lawannya tambah.</b> 3 + 2 = 5, jadi 5 − 2 = 3. Kalau ragu, cek pakai tambah!</div>
+      </div>
+      <div class="card demo" data-demo="kurang"></div>
+      <div id="tricks-pengurangan"></div>
+    </div>
+
+    <!-- KALI -->
+    <div id="tab-basic" class="tab-content" style="display:none">
+      <div class="card">
+        <h2>✖️ Kali = Tambah yang Diulang-ulang</h2>
+        <p>Kali itu cara <b>cepat</b> untuk menambah angka yang <b>sama</b> berkali-kali. Daripada capek menambah satu-satu, kita pakai kali!</p>
+        <div class="big-emoji">🍪🍪🍪🍪 | 🍪🍪🍪🍪 | 🍪🍪🍪🍪</div>
+        <p>Ada <b>3 piring</b>, setiap piring isinya <b>4 kue</b>.</p>
+        <div class="formula">3 × 4 = 4 + 4 + 4 = 12</div>
+        <div class="example"><b>Cara baca:</b> "3 × 4" artinya 3 kelompok, isi setiap kelompok 4.</div>
+        <div class="example"><b>Contoh lain:</b> 2 × 5 = 5 + 5 = 10</div>
+        <div class="tip">🧠 <b>Ingat:</b> 3 × 4 sama dengan 4 × 3. Tukar tempat, hasilnya tetap 12!</div>
+        <div class="tip">🪄 <b>Kata ajaib:</b> "tiap", "setiap", "masing-masing", "semuanya". Biasanya kita pakai <b>KALI</b>.</div>
+      </div>
+      <div class="card demo" data-demo="kali"></div>
       <div id="tricks-perkalian"></div>
     </div>
 
+    <!-- BAGI -->
     <div id="tab-pembagian" class="tab-content" style="display:none">
       <div class="card">
-        <h2>Pembagian Basic — Kebalikan dari Perkalian</h2>
-        <p>Pembagian adalah <b>kebalikan (invers)</b> dari perkalian, dan juga bisa dianggap sebagai <b>pengurangan berulang</b>.</p>
-        <div class="formula">20 ÷ 4 = 5, karena 4 × 5 = 20</div>
-        <div class="example"><b>Pengurangan berulang:</b> 20 − 4 − 4 − 4 − 4 − 4 = 0 (dikurangi 5 kali) → 20 ÷ 4 = 5</div>
-        <p>Cara cek jawaban pembagian: kalikan lagi hasilnya dengan pembaginya, hasilnya harus balik ke angka awal.</p>
+        <h2>➗ Bagi = Membagi Sama Rata</h2>
+        <p>Bagi itu artinya <b>membagikan sama banyak</b>. Seperti bagi permen ke teman-teman supaya adil, semua dapat jumlah yang sama.</p>
+        <div class="big-emoji">🍬🍬🍬🍬🍬🍬 → 🧒 🧒 🧒</div>
+        <div class="formula">6 ÷ 3 = 2</div>
+        <div class="example"><b>Cerita:</b> Ada 6 permen, dibagi ke 3 teman. Tiap teman dapat 2 permen.</div>
+        <div class="tip">🔁 <b>Bagi adalah lawannya kali.</b> 6 ÷ 3 = 2, karena 3 × 2 = 6. Ini cara mengecek jawaban!</div>
+        <div class="tip">🍰 <b>Kalau ada sisa:</b> 7 permen dibagi 2 anak. Tiap anak dapat 3, sisa 1 permen. Sisa itu tidak cukup untuk dibagi lagi.</div>
+        <div class="tip">🪄 <b>Kata ajaib:</b> "dibagi rata", "tiap anak dapat", "sisa".</div>
       </div>
+      <div class="card demo" data-demo="bagi"></div>
       <div id="tricks-pembagian"></div>
     </div>
 
+    <!-- PANGKAT -->
     <div id="tab-pangkat" class="tab-content" style="display:none">
       <div class="card">
-        <h2>Pangkat — Perkalian Berulang</h2>
-        <p>Pangkat adalah <b>perkalian berulang</b>. A pangkat n (Aⁿ) artinya A dikalikan dengan dirinya sendiri sebanyak n kali.</p>
-        <div class="formula">4³ = 4 × 4 × 4 = 64</div>
-        <div class="example"><b>Contoh lain:</b> 2⁵ = 2 × 2 × 2 × 2 × 2 = 32</div>
-        <div class="example"><b>Contoh lain:</b> 6² = 6 × 6 = 36</div>
-        <p>Pangkat 2 disebut <i>kuadrat</i>, pangkat 3 disebut <i>kubik/pangkat tiga</i>.</p>
+        <h2>🔺 Pangkat = Kali Diri Sendiri</h2>
+        <p>Pangkat itu angka yang <b>dikali dengan dirinya sendiri</b>. Angka kecil di atas (disebut pangkat) memberi tahu: angka itu ditulis berapa kali.</p>
+        <div class="formula">3² = 3 × 3 = 9<br>2³ = 2 × 2 × 2 = 8</div>
+        <div class="example"><b>Pangkat 2:</b> bayangkan kotak persegi. 3 baris, tiap baris 3 kotak kecil, jadi ada 9 kotak.</div>
+        <div class="example"><b>Pangkat 3:</b> bayangkan kubus mainan. Namanya pangkat tiga.</div>
+        <div class="tip">⚠️ <b>Hati-hati:</b> 2³ bukan 2 × 3! Yang benar 2 × 2 × 2 = 8.</div>
       </div>
+      <div class="card demo" data-demo="pangkat"></div>
       <div id="tricks-pangkat"></div>
     </div>
 
+    <!-- AKAR -->
     <div id="tab-akar" class="tab-content" style="display:none">
       <div class="card">
-        <h2>Akar Kuadrat (√)</h2>
-        <p>Akar kuadrat dari N adalah angka yang jika dikalikan dengan dirinya sendiri menghasilkan N.</p>
-        <div class="formula">√25 = 5, karena 5 × 5 = 25</div>
+        <h2>√ Akar = Mencari Sisi Persegi</h2>
+        <p>Akar itu <b>kebalikan dari pangkat dua</b>. Kita punya banyak kotak. Kotaknya disusun jadi persegi. Pertanyaannya: <b>satu sisinya ada berapa kotak?</b></p>
+        <div class="formula">√25 = 5<br>karena 5 × 5 = 25</div>
+        <div class="example"><b>Cerita:</b> Ada 25 ubin untuk lantai persegi. Kalau ubinnya disusun rapi, satu sisinya ada 5 ubin.</div>
+        <div class="tip">🔁 <b>Cara mengecek:</b> kalikan jawabanmu dengan dirinya sendiri. Kalau hasilnya sama dengan angka di dalam √, jawabanmu benar.</div>
+        <div class="tip">📝 <b>Hafalan penting:</b> 1, 4, 9, 16, 25, 36, 49, 64, 81, 100. Itu hasil dari 1×1, 2×2, 3×3, dan seterusnya sampai 10×10.</div>
       </div>
+      <div class="card demo" data-demo="akar"></div>
       <div id="tricks-akar"></div>
     </div>
 
+    <!-- FAKTORIAL -->
     <div id="tab-faktorial" class="tab-content" style="display:none">
       <div class="card">
-        <h2>Faktorial (n!)</h2>
-        <p>Faktorial dari n adalah hasil kali semua bilangan bulat positif dari 1 sampai n.</p>
-        <div class="formula">n! = n × (n−1) × (n−2) × ... × 1</div>
-        <div class="example"><b>Contoh:</b> 5! = 5 × 4 × 3 × 2 × 1 = <b>120</b></div>
-        <div class="example"><b>Catatan:</b> 0! = 1 (kesepakatan matematika)</div>
+        <h2>❗ Faktorial = Kali Turun</h2>
+        <p>Tanda seru <b>!</b> di sini bukan berteriak 😄. Artinya: kalikan angka itu dengan angka di bawahnya, turun terus sampai angka 1.</p>
+        <div class="formula">5! = 5 × 4 × 3 × 2 × 1 = 120</div>
+        <div class="example"><b>Catatan khusus:</b> 0! = 1. Ini sudah kesepakatan para ahli matematika.</div>
+        <p><b>Kenapa berguna?</b> Faktorial menghitung ada berapa cara menyusun benda. Misalnya 3 buku: 📕 📗 📘</p>
+        <div class="big-emoji" style="font-size:1.4rem">📕📗📘 &nbsp; 📕📘📗 &nbsp; 📗📕📘<br>📗📘📕 &nbsp; 📘📕📗 &nbsp; 📘📗📕</div>
+        <div class="formula">3! = 3 × 2 × 1 = 6 cara menyusun</div>
       </div>
+      <div class="card demo" data-demo="faktorial"></div>
       <div id="tricks-faktorial"></div>
     </div>
+    </div><!-- /mode-normal -->
+
+    <div id="mode-flash" style="display:none"></div>
+    <div id="mode-mind" style="display:none"></div>
   </section>
 
   <!-- ===================== LATIHAN ===================== -->
   <section id="latihan">
     <div id="quiz-setup" class="card">
       <h2>Atur Latihan Soal</h2>
+      <p>Ada soal hitungan biasa, soal cerita, soal isi yang hilang, pola angka, dan pilihan ganda. Kalau bingung, tekan tombol <b>💡 Petunjuk</b>.</p>
       <div class="row">
         <div class="select-box">
-          <label>Kategori</label>
+          <label for="qCategory">Kategori</label>
           <select id="qCategory">
-            <option value="perkalian">Perkalian</option>
-            <option value="pembagian">Pembagian</option>
+            <option value="penjumlahan">Tambah</option>
+            <option value="pengurangan">Kurang</option>
+            <option value="perkalian">Kali</option>
+            <option value="pembagian">Bagi</option>
             <option value="pangkat">Pangkat</option>
             <option value="akar">Akar</option>
             <option value="faktorial">Faktorial</option>
           </select>
         </div>
         <div class="select-box">
-          <label>Level</label>
+          <label for="qLevel">Level</label>
           <select id="qLevel">
-            <option value="easy">Easy</option>
-            <option value="medium">Medium</option>
-            <option value="hard">Hard</option>
+            <option value="easy">Easy (mudah)</option>
+            <option value="medium">Medium (sedang)</option>
+            <option value="hard">Hard (susah)</option>
           </select>
         </div>
         <div class="select-box">
-          <label>Jumlah Soal</label>
+          <label for="qCount">Jumlah Soal</label>
           <select id="qCount">
             <option value="5">5 soal</option>
             <option value="10">10 soal</option>
+            <option value="15">15 soal</option>
+            <option value="20">20 soal</option>
           </select>
         </div>
       </div>
@@ -125,7 +196,11 @@
       </div>
       <div class="progress"><div class="progress-bar" id="progBar" style="width:0%"></div></div>
       <div class="question" id="qText">...</div>
-      <input type="text" id="qAnswer" placeholder="Ketik jawabanmu..." inputmode="numeric" pattern="[0-9]*" autocomplete="off">
+      <div class="q-visual" id="qVisual" aria-hidden="true"></div>
+      <input type="text" id="qAnswer" placeholder="Ketik jawabanmu..." inputmode="numeric" pattern="[0-9]*" autocomplete="off" aria-label="Jawaban">
+      <div class="choice-grid" id="choiceBox" style="display:none"></div>
+      <button class="btn secondary small" id="hintBtn" type="button">💡 Petunjuk</button>
+      <div class="hint-box" id="qHint"></div><br>
       <button class="btn" id="submitBtn">Jawab</button>
       <div id="qFeedback"></div>
     </div>
@@ -134,6 +209,7 @@
       <h2 style="text-align:center">Hasil Latihan</h2>
       <div class="score-big" id="finalScore">0</div>
       <div class="score-sub">Skor rata-rata (kebenaran + kecepatan)</div>
+      <p class="result-msg" id="resultMsg"></p>
       <div class="statgrid">
         <div class="stat"><b id="statCorrect">0</b>Benar</div>
         <div class="stat"><b id="statWrong">0</b>Salah</div>
@@ -155,14 +231,14 @@
         <button data-authtab="register">Daftar Akun</button>
       </div>
       <div id="authtab-login">
-        <div class="select-box"><label>Username</label><input type="text" id="loginUsername" autocomplete="username"></div>
-        <div class="select-box"><label>Password</label><input type="password" id="loginPassword" autocomplete="current-password"></div>
+        <div class="select-box"><label for="loginUsername">Username</label><input type="text" id="loginUsername" autocomplete="username"></div>
+        <div class="select-box"><label for="loginPassword">Password</label><input type="password" id="loginPassword" autocomplete="current-password"></div>
         <button class="btn" id="loginBtn">Login</button>
         <div class="auth-msg" id="loginMsg"></div>
       </div>
       <div id="authtab-register" style="display:none">
-        <div class="select-box"><label>Username</label><input type="text" id="regUsername" autocomplete="username"></div>
-        <div class="select-box"><label>Password (min. 6 karakter)</label><input type="password" id="regPassword" autocomplete="new-password"></div>
+        <div class="select-box"><label for="regUsername">Username</label><input type="text" id="regUsername" autocomplete="username"></div>
+        <div class="select-box"><label for="regPassword">Password (min. 6 karakter)</label><input type="password" id="regPassword" autocomplete="new-password"></div>
         <button class="btn" id="registerBtn">Buat Akun</button>
         <div class="auth-msg" id="registerMsg"></div>
       </div>
@@ -181,14 +257,14 @@
       <button class="btn secondary" id="logoutBtn">Logout</button>
 
       <h3 style="margin-top:20px">Ganti Username</h3>
-      <div class="select-box"><label>Username Baru</label><input type="text" id="newUsername"></div>
-      <div class="select-box"><label>Password Saat Ini (konfirmasi)</label><input type="password" id="confirmPassUsername"></div>
+      <div class="select-box"><label for="newUsername">Username Baru</label><input type="text" id="newUsername"></div>
+      <div class="select-box"><label for="confirmPassUsername">Password Saat Ini (konfirmasi)</label><input type="password" id="confirmPassUsername"></div>
       <button class="btn secondary" id="changeUsernameBtn">Ganti Username</button>
       <div class="auth-msg" id="changeUsernameMsg"></div>
 
       <h3 style="margin-top:20px">Ganti Password</h3>
-      <div class="select-box"><label>Password Baru (min. 6 karakter)</label><input type="password" id="newPassword"></div>
-      <div class="select-box"><label>Password Saat Ini (konfirmasi)</label><input type="password" id="confirmPassPassword"></div>
+      <div class="select-box"><label for="newPassword">Password Baru (min. 6 karakter)</label><input type="password" id="newPassword"></div>
+      <div class="select-box"><label for="confirmPassPassword">Password Saat Ini (konfirmasi)</label><input type="password" id="confirmPassPassword"></div>
       <button class="btn secondary" id="changePasswordBtn">Ganti Password</button>
       <div class="auth-msg" id="changePasswordMsg"></div>
     </div>
@@ -198,8 +274,8 @@
 <div id="confetti-layer"></div>
 <footer class="site-footer">
   <span>Credit: <b>Yoga</b></span>
-  <span>Version: <b>2</b></span>
-  <span>Last Updated: <b>27/09/26</b></span>
+  <span>Version: <b>4</b></span>
+  <span>Last Updated: <b>12/12/26</b></span>
   <span>Made at: <b>26/09/26</b></span>
 </footer>
 
@@ -211,6 +287,8 @@
 <script src="firebase-config.js"></script>
 <script src="tricks-data.js"></script>
 <script src="script.js"></script>
+<script src="learn-data.js"></script>
+<script src="learn-modes.js"></script>
 <script src="auth.js"></script>
 </body>
 </html>
